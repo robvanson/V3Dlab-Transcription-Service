@@ -1,4 +1,8 @@
+#!/bin/bash
 # Create new luks container for speech transcription
+
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 R.J.J.H. van Son
 
 
 CURRENTDIR="$(dirname "$(readlink -fn "${0}")")"

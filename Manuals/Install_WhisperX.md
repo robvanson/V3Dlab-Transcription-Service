@@ -43,5 +43,5 @@ This should return `True`. If not, reinstall PyTorch with the correct CUDA versi
 If you encounter issues with CUDA versions or PyTorch installation, let me know your exact CUDA version and I can help troubleshoot.
 
 
-# SPDX-License-Identifier: AGPL-3.0-or-later
-# Copyright (c) 2026 R.J.J.H. van Son
+*SPDX-License-Identifier: AGPL-3.0-or-later
+Copyright (c) 2026 R.J.J.H. van Son*

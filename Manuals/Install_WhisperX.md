@@ -41,3 +41,7 @@ python -c "import torch; print(torch.cuda.is\_available())"
 This should return `True`. If not, reinstall PyTorch with the correct CUDA version [kaanlabs.com](https://kaanlabs.com/run-whisperx-on-nvidia-pascal-gpus/).
 
 If you encounter issues with CUDA versions or PyTorch installation, let me know your exact CUDA version and I can help troubleshoot.
+
+
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 R.J.J.H. van Son

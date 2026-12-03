@@ -1,4 +1,9 @@
 #!/bin/bash
+
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 R.J.J.H. van Son
+
+
 #eval "$(~/miniforge3/bin/conda shell.bash hook)"
 eval "$(~/miniconda3/bin/conda shell.bash hook)"
 

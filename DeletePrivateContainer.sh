@@ -3,6 +3,9 @@
 # Reencrypt the container with a random password (luksformat)
 # Then overwrite, zero out, and remove the container (shred -zu)
 
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (c) 2026 R.J.J.H. van Son
+
 if [ -z "${1}" ]; then
 	read -r -p "Container name [PrivateTranscriptionContainer]: " INPUT
 	CONTAINERNAME="${INPUT:-PrivateTranscriptionContainer}"

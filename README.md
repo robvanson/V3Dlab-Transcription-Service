@@ -1,6 +1,9 @@
 # Encrypted WhisperX Transcription Pipeline
 
-Secure speech-to-text transcription using WhisperX within LUKS-encrypted containers. Audio recordings and transcription results remain stored inside encrypted container images and are only accessible while a container is mounted. CreatePrivateContainer.sh, open_PrivateContainer.sh, runPrivateWhisperXonAudioInput.sh, close_PrivateContainer.sh, and DeletePrivateContainer.sh together implement the complete lifecycle of a transcription project. 【1-32ee40】【2-b10b9b】【3-99e9a7】【4-b2345c】【5-b8947d】
+Secure speech-to-text transcription using WhisperX within LUKS-encrypted containers. Audio recordings and transcription results remain stored inside encrypted container images and are only accessible while a container is mounted. CreatePrivateContainer.sh, open_PrivateContainer.sh, runPrivateWhisperXonAudioInput.sh, close_PrivateContainer.sh, and DeletePrivateContainer.sh together implement the complete lifecycle of a transcription project.
+
+*SPDX-License-Identifier: AGPL-3.0-or-later
+Copyright (c) 2026 R.J.J.H. van Son*
 
 ---
 

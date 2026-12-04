@@ -57,9 +57,9 @@ do
 	if [[ ! -f  "${DLABTRANSCRIPTION}/output/$g" ]]; then
 		echo `date` $f
 		# Mac
-		# whisperx "$f" --model large-v2 --diarize --hf_token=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 --compute_type=int8 --language=nl --no_align --output_dir=./output --output_format=${OUTFORMAT} 2> /dev/null
+		# whisperx "$f" --model large-v2 --diarize --hf_token="${HF_TOKEN}" --compute_type=int8 --language=nl --no_align --output_dir=./output --output_format=${OUTFORMAT} 2> /dev/null
 		# Linux
-		whisperx "$f" --model large-v2 --diarize --hf_token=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 --language=nl --output_dir="${DLABTRANSCRIPTION}/output/" --output_format="${OUTFORMAT}" 2> /dev/null
+		whisperx "$f" --model large-v2 --diarize --hf_token="${HF_TOKEN}" --language=nl --output_dir="${DLABTRANSCRIPTION}/output/" --output_format="${OUTFORMAT}" 2> /dev/null
 		
 		# Remove output
 		clear

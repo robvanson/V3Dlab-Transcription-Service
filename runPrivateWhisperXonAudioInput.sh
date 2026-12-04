@@ -12,7 +12,7 @@ conda activate whisperx
 # Get token at HuggingFace:
 # Use the command huggingface-cli login to create a token
 CURRENTDIR="$(dirname "$(readlink -fn "${0}")")"
-export HF_TOKEN="$(cat "${CURRENTDIR}"/.hf_token)"
+HF_TOKEN="$(cat "${CURRENTDIR}"/.hf_token  | sed 's/[^a-zA-Z_]*//g')"
 
 # Check input
 if [ -z "${1}" ]; then

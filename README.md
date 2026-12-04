@@ -9,12 +9,12 @@ Copyright (c) 2026 R.J.J.H. van Son*
 
 ## Features
 
-- LUKS-encrypted storage for audio recordings and transcripts. 【1-32ee40】【2-b10b9b】
-- Local transcription using WhisperX. 【3-99e9a7】
-- Speaker diarization using PyAnnote. 【3-99e9a7】
-- Automatic detection and listing of available transcription containers. 【2-b10b9b】【3-99e9a7】
-- Support for resumable transcription runs. Previously generated outputs are skipped automatically. 【3-99e9a7】
-- Secure destruction of completed projects. 【5-b8947d】
+- LUKS-encrypted storage for audio recordings and transcripts. 
+- Local transcription using WhisperX. 
+- Speaker diarization using PyAnnote.
+- Automatic detection and listing of available transcription containers. 
+- Support for resumable transcription runs. Previously generated outputs are skipped automatically. 
+- Secure destruction of completed projects. 
 
 ---
 
@@ -35,7 +35,7 @@ Copyright (c) 2026 R.J.J.H. van Son*
 whisperx
 ```
 
-- Hugging Face account with access to the required PyAnnote models. 【3-99e9a7】
+- Hugging Face account with access to the required PyAnnote models.
 
 ### Credentials
 
@@ -47,7 +47,7 @@ Create a file:
 
 in the same directory as the scripts.
 
-The file must contain a valid Hugging Face access token. The token is used for PyAnnote speaker diarization models. 【3-99e9a7】
+The file must contain a valid Hugging Face access token. The token is used for PyAnnote speaker diarization models. 
 
 ---
 
@@ -72,8 +72,6 @@ PrivateContainers/
     Project002.img
 ```
 
-【1-32ee40】【2-b10b9b】
-
 ---
 
 ## Quick Start
@@ -97,7 +95,7 @@ Container name: Study001
 Size (GB): 2
 ```
 
-The script creates an encrypted container with the following internal structure: 【1-32ee40】
+The script creates an encrypted container with the following internal structure: 
 
 ```text
 audio_input/
@@ -112,7 +110,7 @@ output/
 bash open_PrivateContainer.sh Study001
 ```
 
-If no name is supplied, the script displays all available containers before prompting for input. 【2-b10b9b】
+If no name is supplied, the script displays all available containers before prompting for input. 
 
 Example:
 
@@ -129,7 +127,6 @@ The container is mounted at:
 /tmp/Study001
 ```
 
-【2-b10b9b】
 
 ---
 
@@ -155,7 +152,7 @@ cp *.wav /tmp/Study001/audio_input/
 bash close_PrivateContainer.sh Study001
 ```
 
-The container is unmounted and returned to its encrypted state. 【4-b2345c】
+The container is unmounted and returned to its encrypted state. 
 
 ---
 
@@ -171,7 +168,7 @@ The script automatically:
 2. Loads the Hugging Face token.
 3. Processes all recordings in `audio_input`.
 4. Stores transcripts in `output`.
-5. Closes the container. 【3-99e9a7】【2-b10b9b】【4-b2345c】
+5. Closes the container. 
 
 ---
 
@@ -195,7 +192,6 @@ Example:
 cp /tmp/Study001/output/* ~/Transcripts/
 ```
 
-【2-b10b9b】【3-99e9a7】
 
 ---
 
@@ -214,7 +210,7 @@ The script:
 3. Requests confirmation.
 4. Rewrites the LUKS header with a random key.
 5. Overwrites the container file.
-6. Deletes the image file. 【5-b8947d】
+6. Deletes the image file.
 
 Deletion requires typing:
 
@@ -222,7 +218,7 @@ Deletion requires typing:
 YES
 ```
 
-and cannot be undone. 【5-b8947d】
+and cannot be undone. 
 
 ---
 
@@ -242,7 +238,7 @@ bash CreatePrivateContainer.sh Study001
 bash CreatePrivateContainer.sh Study001 2
 ```
 
-【1-32ee40】
+
 
 ---
 
@@ -259,7 +255,7 @@ bash open_PrivateContainer.sh
 bash open_PrivateContainer.sh Study001
 ```
 
-【2-b10b9b】
+
 
 ---
 
@@ -277,7 +273,7 @@ Custom output format:
 bash runPrivateWhisperXonAudioInput.sh Study001 txt
 ```
 
-Supported formats: 【3-99e9a7】
+Supported formats: 
 
 ```text
 srt
@@ -295,7 +291,6 @@ tsv
 bash close_PrivateContainer.sh Study001
 ```
 
-【4-b2345c】
 
 ---
 
@@ -305,7 +300,6 @@ bash close_PrivateContainer.sh Study001
 bash DeletePrivateContainer.sh Study001
 ```
 
-【5-b8947d】
 
 ---
 
@@ -344,8 +338,6 @@ output/
 └── interview03.srt
 ```
 
-【1-32ee40】【3-99e9a7】
-
 ---
 
 ## Output Formats
@@ -358,17 +350,17 @@ output/
 | json   | Structured JSON output |
 | tsv    | Tab-separated output   |
 
-【3-99e9a7】
+
 
 ---
 
 ## Security Notes
 
-- Audio recordings remain inside an encrypted LUKS container when not actively processed. 【1-32ee40】【2-b10b9b】
-- Generated transcripts are stored inside the same encrypted container. 【3-99e9a7】
-- Container names are validated before creation to prevent unsafe filenames and device names. 【1-32ee40】
-- Containers cannot be deleted while mounted. 【5-b8947d】
-- Transcription runs are resumable because existing output files are skipped automatically. 【3-99e9a7】
+- Audio recordings remain inside an encrypted LUKS container when not actively processed. 
+- Generated transcripts are stored inside the same encrypted container. 
+- Container names are validated before creation to prevent unsafe filenames and device names. 
+- Containers cannot be deleted while mounted. 
+- Transcription runs are resumable because existing output files are skipped automatically. 
 
 ---
 
@@ -382,7 +374,7 @@ Check that the container image exists:
 ls -l PrivateContainers/
 ```
 
-Only files with the `.img` extension are displayed by the container selection mechanism. 【2-b10b9b】【3-99e9a7】
+Only files with the `.img` extension are displayed by the container selection mechanism. 
 
 ---
 
@@ -394,7 +386,7 @@ Verify:
 ls -l PrivateContainers/
 ```
 
-and confirm that the requested container name matches an existing image file. 【2-b10b9b】【3-99e9a7】【5-b8947d】
+and confirm that the requested container name matches an existing image file. 
 
 ---
 
@@ -414,7 +406,6 @@ Test authentication:
 huggingface-cli whoami
 ```
 
-【3-99e9a7】
 
 ---
 
@@ -426,7 +417,7 @@ Simply rerun:
 bash runPrivateWhisperXonAudioInput.sh Study001
 ```
 
-Files that already have corresponding output files will be skipped automatically. 【3-99e9a7】
+Files that already have corresponding output files will be skipped automatically. 
 
 ---
 
@@ -446,4 +437,4 @@ Retrieve transcripts from output/
 DeletePrivateContainer.sh (optional)
 ```
 
-This workflow provides encrypted storage, local transcription, secure transcript handling, and optional secure destruction of completed projects. 【1-32ee40】【2-b10b9b】【3-99e9a7】【4-b2345c】【5-b8947d】
+This workflow provides encrypted storage, local transcription, secure transcript handling, and optional secure destruction of completed projects. 

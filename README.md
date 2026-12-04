@@ -1,9 +1,17 @@
 # Encrypted WhisperX Transcription Pipeline
 
-Secure speech-to-text transcription using WhisperX within LUKS-encrypted containers. Audio recordings and transcription results remain stored inside encrypted container images and are only accessible while a container is mounted. CreatePrivateContainer.sh, open_PrivateContainer.sh, runPrivateWhisperXonAudioInput.sh, close_PrivateContainer.sh, and DeletePrivateContainer.sh together implement the complete lifecycle of a transcription project.
+Secure speech-to-text transcription using WhisperX within LUKS-encrypted containers. Audio recordings and transcription results remain stored inside encrypted container images and are only accessible while a container is mounted. 
+
+- CreatePrivateContainer.sh 
+- open_PrivateContainer.sh 
+- runPrivateWhisperXonAudioInput.sh 
+- close_PrivateContainer.sh
+- DeletePrivateContainer.sh
+
+together implement the complete lifecycle of a transcription project.
 
 *SPDX-License-Identifier: AGPL-3.0-or-later
-Copyright (c) 2026 R.J.J.H. van Son*
+Copyright © 2026 R.J.J.H. van Son*
 
 ---
 
@@ -127,7 +135,6 @@ The container is mounted at:
 /tmp/Study001
 ```
 
-
 ---
 
 ### 3. Add Audio Files
@@ -192,7 +199,6 @@ Example:
 cp /tmp/Study001/output/* ~/Transcripts/
 ```
 
-
 ---
 
 ### 7. Delete the Container (Optional)
@@ -238,8 +244,6 @@ bash CreatePrivateContainer.sh Study001
 bash CreatePrivateContainer.sh Study001 2
 ```
 
-
-
 ---
 
 ### Open Container
@@ -254,8 +258,6 @@ Examples:
 bash open_PrivateContainer.sh
 bash open_PrivateContainer.sh Study001
 ```
-
-
 
 ---
 
@@ -291,7 +293,6 @@ tsv
 bash close_PrivateContainer.sh Study001
 ```
 
-
 ---
 
 ### Delete Container
@@ -299,7 +300,6 @@ bash close_PrivateContainer.sh Study001
 ```bash
 bash DeletePrivateContainer.sh Study001
 ```
-
 
 ---
 
@@ -343,14 +343,12 @@ output/
 ## Output Formats
 
 | Format | Description            |
-|--------|------------------------|
+| ------ | ---------------------- |
 | srt    | SubRip subtitles       |
 | txt    | Plain text             |
 | vtt    | WebVTT subtitles       |
 | json   | Structured JSON output |
 | tsv    | Tab-separated output   |
-
-
 
 ---
 
@@ -406,7 +404,6 @@ Test authentication:
 huggingface-cli whoami
 ```
 
-
 ---
 
 ### Interrupted Transcription Run
@@ -438,3 +435,7 @@ DeletePrivateContainer.sh (optional)
 ```
 
 This workflow provides encrypted storage, local transcription, secure transcript handling, and optional secure destruction of completed projects. 
+
+-----
+
+This README was written by Copilot AI and edited by the author.

@@ -470,7 +470,7 @@ located in the same directory as the transcription scripts.
 Implementation:
 
 ```bash
-export HF_TOKEN="$(cat "${CURRENTDIR}"/.hf_token)"
+HF_TOKEN="$(cat "${CURRENTDIR}"/.hf_token | sed 's/[^a-zA-Z0-9_]*//g'"
 ```
 
 Storing the token separately simplifies credential management and token rotation.

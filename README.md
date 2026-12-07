@@ -439,10 +439,10 @@ This workflow provides encrypted storage, local transcription, secure transcript
 
 - [Quick Startup Guide](Manuals/QuickStartupGuide.md)   
 - [README Windows Desktop/WSL2 Users](Manuals/README_Windows_Desktop_Users.md)    
-- [Privacy and GDPR Considerations](Manuals/Privacy and GDPR Considerations.md)    
-- [Security and GDPR overview encrypted WhisperX transcription system](Manuals/Security and GDPR overview encrypted whisperx transcription system.md)   
-- [GDPR Limitations and Caveats](Manuals/GDPR Limitations and Caveats.md)    
-- [Script internal workings for maintenance](Manuals/Script internal workings for maintenance.md)    
+- [Privacy and GDPR Considerations](Manuals/Privacy-and-GDPR-Considerations.md)    
+- [Security and GDPR overview encrypted WhisperX transcription system](Manuals/Security-and-GDPR-overview-encrypted-whisperx-transcription-system.md)   
+- [GDPR Limitations and Caveats](Manuals/GDPR-Limitations-and-Caveats.md)    
+- [Script internal workings for maintenance](Manuals/Script-internal-workings-for-maintenance.md)    
 - [Install WhisperX in Bash](Manuals/Install_WhisperX.md)    
 
 -----

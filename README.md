@@ -443,7 +443,7 @@ This workflow provides encrypted storage, local transcription, secure transcript
 
 - [Privacy and GDPR Considerations](Manuals/Privacy and GDPR Considerations.md)
 
-- [Security and GDPR overview encrypted WhisperX transcription system](Security and GDPR overview encrypted whisperx transcription system.md)
+- [Security and GDPR overview encrypted WhisperX transcription system](Manuals/Security and GDPR overview encrypted whisperx transcription system.md)
 
 - [GDPR Limitations and Caveats](Manuals/GDPR Limitations and Caveats.md)
 

@@ -1,4 +1,4 @@
-# V3Dlab Encrypted WhisperX Transcription Pipeline
+# Verwelius 3Dlab Encrypted WhisperX Transcription Pipeline
 
 Secure speech-to-text transcription using WhisperX within LUKS-encrypted containers. Audio recordings and transcription results remain stored inside encrypted container images and are only accessible while a container is mounted. 
 

@@ -10,6 +10,8 @@ Secure speech-to-text transcription using WhisperX within LUKS-encrypted contain
 
 together implement the complete lifecycle of a transcription project.
 
+[GitHub](https://github.com/robvanson/V3Dlab-Transcription-Service)
+
 ---
 
 ## Features

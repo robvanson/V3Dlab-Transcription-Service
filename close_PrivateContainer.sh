@@ -11,6 +11,7 @@ MOUNTPOINT="/tmp"
 
 # Close, Unmount and Remove:
 if [ -d "${MOUNTPOINT}/${CONTAINERNAME}" ] && [ -e "/dev/mapper/${CONTAINERNAME}" ]; then
+	echo "Closing \"${CONTAINERNAME}\""
 	sudo umount "${MOUNTPOINT}/${CONTAINERNAME}"
 	sudo cryptsetup luksClose "${CONTAINERNAME}"
 

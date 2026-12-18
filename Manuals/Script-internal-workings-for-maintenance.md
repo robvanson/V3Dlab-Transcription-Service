@@ -44,10 +44,10 @@ audio_input/
 output/
 ```
 
-| Directory | Purpose |
-|------------|-----------|
+| Directory   | Purpose                            |
+| ----------- | ---------------------------------- |
 | audio_input | Audio recordings to be transcribed |
-| output | WhisperX transcription results |
+| output      | WhisperX transcription results     |
 
 The encrypted image file remains the only persistent storage location. Source audio and generated transcripts are only accessible while a container is mounted.
 
@@ -545,13 +545,13 @@ srt
 
 Supported formats:
 
-| Format | Description |
-|----------|----------|
-| srt | SubRip subtitle file |
-| txt | Plain text |
-| vtt | WebVTT subtitle file |
-| json | JSON transcription output |
-| tsv | Tab-separated output |
+| Format | Description               |
+| ------ | ------------------------- |
+| srt    | SubRip subtitle file      |
+| txt    | Plain text                |
+| vtt    | WebVTT subtitle file      |
+| json   | JSON transcription output |
+| tsv    | Tab-separated output      |
 
 The format may be supplied as the second command-line argument.
 
@@ -612,14 +612,14 @@ Each file is processed using WhisperX with speaker diarization enabled.
 
 Parameters include:
 
-| Option | Purpose |
-|----------|----------|
-| --model large-v2 | Use Whisper large-v2 |
-| --diarize | Enable speaker diarization |
-| --hf_token | Authenticate access to PyAnnote models |
-| --language=nl | Force Dutch transcription |
-| --output_dir | Store output inside the encrypted container |
-| --output_format | Produce selected output type |
+| Option           | Purpose                                     |
+| ---------------- | ------------------------------------------- |
+| --model large-v2 | Use Whisper large-v2                        |
+| --diarize        | Enable speaker diarization                  |
+| --hf_token       | Authenticate access to PyAnnote models      |
+| --language=nl    | Force Dutch transcription                   |
+| --output_dir     | Store output inside the encrypted container |
+| --output_format  | Produce selected output type                |
 
 Generated transcripts are written to:
 
@@ -841,6 +841,14 @@ if [ -f "${CONTAINERDIR}/${CONTAINERNAME}.img" ]
 Performs a final verification check.
 
 If the image still exists, an error message is displayed and execution stops.
+
+---
+
+# 6. close_all_PrivateContainers.sh
+
+## Purpose
+
+Unmounts all open encrypted containers and removes access to their decrypted contents. `close_all_PrivateContainers.sh` will iterate the `close_PrivateContainer.sh` script over all existing containers. This will interrupt all running transcriptions and is for use by administrators only.
 
 ---
 

@@ -27,13 +27,14 @@ The purpose of this document is to describe the security and privacy properties 
 
 ## 2. System Overview
 
-| Component                         | Role                                                                                                                     |
-|-----------------------------------|--------------------------------------------------------------------------------------------------------------------------|
-| CreatePrivateContainer.sh         | Creates a new LUKS-encrypted container image (maximum size 10 GB) and initializes the required directory structure       |
-| open_PrivateContainer.sh          | Displays available transcription containers, opens the selected container, and mounts it under `/tmp/<containername>`    |
-| runPrivateWhisperXonAudioInput.sh | Runs WhisperX transcription and speaker diarization locally; transcripts are written back into the encrypted container   |
-| close_PrivateContainer.sh         | Unmounts and closes a container, returning all stored data to an encrypted state                                         |
-| DeletePrivateContainer.sh         | Securely destroys a transcription container through cryptographic key destruction, overwrite, deletion, and verification |
+| Component                         | Role                                                                                                                       |
+| --------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| CreatePrivateContainer.sh         | Creates a new LUKS-encrypted container image (maximum size 10 GB) and initializes the required directory structure         |
+| open_PrivateContainer.sh          | Displays available transcription containers, opens the selected container, and mounts it under `/tmp/<containername>`      |
+| runPrivateWhisperXonAudioInput.sh | Runs WhisperX transcription and speaker diarization locally; transcripts are written back into the encrypted container     |
+| close_PrivateContainer.sh         | Unmounts and closes a container, returning all stored data to an encrypted state                                           |
+| close_all_PrivateContainers.sh    | Unmounts and closes all open containers, returning all stored data to their encrypted state. *For administrator use only.* |
+| DeletePrivateContainer.sh         | Securely destroys a transcription container through cryptographic key destruction, overwrite, deletion, and verification   |
 
 Each transcription project is stored inside a separate encrypted container image.
 
@@ -403,7 +404,7 @@ The design decision was made to facilitate movement of data between:
 
 within a single-user environment.
 
-In shared multi-user environments, a filesystem supporting UNIX file permissions would provide stronger access controls.
+In shared multi-user environments, a filesystem supporting UNIX file permissions would provide stronger access controls. In multi-user environment a virtualized solution running the transcription service inside Linux Containers would likely be preferable.
 
 ---
 

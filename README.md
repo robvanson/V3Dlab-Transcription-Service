@@ -227,6 +227,16 @@ and cannot be undone.
 
 ---
 
+### 8. Close ALL Containers (administrator only)
+
+```bash
+bash close_all_PrivateContainers.sh
+```
+
+All open containers are unmounted and returned to their encrypted state. Running this command will interrupt all running transcriptions. This option is meant to close all containers not propperly closed. This script is only for use by administrators of the service, eg, as part of a periodic clean-up of services.
+
+---
+
 ## Usage
 
 ### Create Container
